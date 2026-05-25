@@ -1,0 +1,65 @@
+//! Shared data types mirroring the SQLite schema.
+//! These structs will be fully used in later phases; allow dead_code for Phase 1 scaffold.
+
+#![allow(dead_code)]
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Species {
+    pub id: i64,
+    pub common_name: String,
+    pub scientific_name: String,
+    pub kingdom: Option<String>,
+    pub phylum: Option<String>,
+    pub class: Option<String>,
+    pub order_name: Option<String>,
+    pub family: Option<String>,
+    pub genus: Option<String>,
+    pub conservation: Option<String>,
+    pub pixel_art_path: Option<String>,
+    pub description: Option<String>,
+    pub created_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Observation {
+    pub id: i64,
+    pub species_id: i64,
+    pub photo_path: String,
+    pub latitude: Option<f64>,
+    pub longitude: Option<f64>,
+    pub altitude: Option<f64>,
+    pub timestamp: String,
+    pub season: Option<String>,
+    pub notes: Option<String>,
+    pub weather: Option<String>,
+    pub pending_sync: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Relationship {
+    pub id: i64,
+    pub species_a_id: i64,
+    pub species_b_id: i64,
+    pub relationship_type: String,
+    pub source: String,
+    pub created_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SyncQueueItem {
+    pub id: i64,
+    pub action: String,
+    pub payload: String,
+    pub status: String,
+    pub retries: i32,
+    pub created_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct JournalStats {
+    pub species_count: i64,
+    pub observation_count: i64,
+    pub relationship_count: i64,
+}

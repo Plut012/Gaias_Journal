@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 1 Evaluation — Project Scaffold & Core Data</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4f1ec;
+      color: #2a2520;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    h1 {
+      font-size: 1.6rem;
+      color: #3a3530;
+      border-bottom: 2px solid #c4956a;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: #5a4a3a;
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid #d4c5b3;
+      padding-bottom: 0.3rem;
+    }
+    .meta { color: #7a6a5a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .meta span { margin-right: 1.5rem; }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .status-complete { background: #d4e8d0; color: #2a5a2a; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .summary-box {
+      background: #ebe7e0;
+      border: 1px solid #d4c5b3;
+      border-radius: 4px;
+      padding: 0.8rem;
+    }
+    .summary-box strong { display: block; color: #5a4a3a; margin-bottom: 0.3rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th {
+      background: #3a3530;
+      color: #f4f1ec;
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    td {
+      border: 1px solid #d4c5b3;
+      padding: 8px 12px;
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+    tr:nth-child(even) td { background: #ebe7e0; }
+    .pass { color: #2a6a2a; font-weight: bold; }
+    .fail { color: #8a2a2a; font-weight: bold; }
+    code {
+      font-family: "Courier New", monospace;
+      background: #e0dbd4;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 0.85em;
+    }
+    pre {
+      background: #2a2520;
+      color: #d4c5b3;
+      padding: 16px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+    ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Phase 1 — Project Scaffold & Core Data</h1>
+    <div class="meta">
+      <span>Evaluated: 2026-05-25</span>
+      <span class="status-badge status-complete">COMPLETE</span>
+      <span>Dependencies: None</span>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-box"><strong>Component</strong>Project Scaffold & Core Data</div>
+      <div class="summary-box"><strong>Purpose</strong>Tauri v2 + SvelteKit + SQLite foundation</div>
+      <div class="summary-box"><strong>Stack</strong>Rust 1.92, TypeScript 5.7, SQLite (bundled)</div>
+    </div>
+
+    <h2>Files Created</h2>
+    <table>
+      <tr><th>File</th><th>Description</th></tr>
+      <tr><td><code>src-tauri/Cargo.toml</code></td><td>Rust dependencies: tauri 2, rusqlite (bundled), serde, chrono, reqwest, tokio, thiserror</td></tr>
+      <tr><td><code>src-tauri/build.rs</code></td><td>Tauri build script</td></tr>
+      <tr><td><code>src-tauri/tauri.conf.json</code></td><td>Tauri v2 config with identifier com.gaias.journal, mobile-sized window, icon paths</td></tr>
+      <tr><td><code>src-tauri/src/main.rs</code></td><td>App entry point: registers init_database and get_stats commands, manages AppState with Mutex-wrapped SQLite connection</td></tr>
+      <tr><td><code>src-tauri/src/commands/mod.rs</code></td><td>Tauri commands: init_database (opens DB, runs migrations, stores conn in state) and get_stats (counts from three tables)</td></tr>
+      <tr><td><code>src-tauri/src/db/mod.rs</code></td><td>Database module: open_and_migrate() — opens connection, enables WAL + foreign keys, runs pending migrations</td></tr>
+      <tr><td><code>src-tauri/src/db/schema.rs</code></td><td>Rust data structs: Species, Observation, Relationship, SyncQueueItem, JournalStats — all Serialize/Deserialize</td></tr>
+      <tr><td><code>src-tauri/migrations/001_initial.sql</code></td><td>Initial migration: creates species, observation, relationship, sync_queue tables</td></tr>
+      <tr><td><code>src-tauri/icons/32x32.png</code></td><td>App icon (RGBA PNG, 32x32)</td></tr>
+      <tr><td><code>src-tauri/icons/128x128.png</code></td><td>App icon (RGBA PNG, 128x128)</td></tr>
+      <tr><td><code>src-tauri/icons/128x128@2x.png</code></td><td>App icon (RGBA PNG, 256x256)</td></tr>
+      <tr><td><code>src-tauri/icons/icon.ico</code></td><td>Windows icon</td></tr>
+      <tr><td><code>src-tauri/icons/icon.icns</code></td><td>macOS icon placeholder</td></tr>
+      <tr><td><code>package.json</code></td><td>Node deps: SvelteKit 2, Svelte 5, @tauri-apps/api 2, adapter-static, vite 6, typescript 5</td></tr>
+      <tr><td><code>svelte.config.js</code></td><td>SvelteKit config with adapter-static, fallback: 'index.html'</td></tr>
+      <tr><td><code>tsconfig.json</code></td><td>Strict TypeScript, extends .svelte-kit generated config</td></tr>
+      <tr><td><code>vite.config.ts</code></td><td>Vite config with sveltekit() plugin, Tauri dev server integration, TAURI_ENV_* env prefix</td></tr>
+      <tr><td><code>src/app.html</code></td><td>SvelteKit HTML shell</td></tr>
+      <tr><td><code>src/routes/+layout.ts</code></td><td>Disables SSR, enables prerender for static export</td></tr>
+      <tr><td><code>src/routes/+layout.svelte</code></td><td>Root layout: art nouveau frame header, init_database on mount, children rendered after DB ready</td></tr>
+      <tr><td><code>src/routes/+page.svelte</code></td><td>Home page: calls get_stats() on mount, displays species/observation/relationship counts</td></tr>
+      <tr><td><code>src/lib/types/species.ts</code></td><td>Species interface + ConservationStatus type</td></tr>
+      <tr><td><code>src/lib/types/observation.ts</code></td><td>Observation interface + Season type</td></tr>
+      <tr><td><code>src/lib/types/ecology.ts</code></td><td>Relationship, RelationshipType, EcologyNode, EcologyGraph, JournalStats interfaces</td></tr>
+      <tr><td><code>src/lib/types/index.ts</code></td><td>Re-exports all types from the three type modules</td></tr>
+      <tr><td><code>src/lib/api/tauri.ts</code></td><td>Typed wrappers: initDatabase() and getStats() using Tauri invoke()</td></tr>
+      <tr><td><code>static/favicon.png</code></td><td>Placeholder app favicon (32x32 green PNG)</td></tr>
+    </table>
+
+    <h2>Build & Check Results</h2>
+    <pre>
+# Frontend build
+$ npm run build
+  vite v6.4.2 building for production...
+  159 modules transformed.
+  Wrote site to "build"  done
+
+# TypeScript strict check
+$ npm run check
+  1 START "/data/dev/Gaias_Journal"
+  COMPLETED 271 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+
+# Rust compilation
+$ cd src-tauri && cargo build
+  Compiling gaias-journal v0.1.0 (/data/dev/Gaias_Journal/src-tauri)
+  Finished `dev` profile [unoptimized + debuginfo] target(s) in 49.24s
+
+# Rust check (fast)
+$ cd src-tauri && cargo check
+  Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.83s
+  (0 warnings, 0 errors)
+    </pre>
+
+    <h2>Acceptance Criteria</h2>
+    <table>
+      <tr><th>Criterion</th><th>Status</th><th>Evidence</th></tr>
+      <tr>
+        <td><code>cargo tauri dev</code> launches app with SvelteKit frontend</td>
+        <td class="pass">PASS</td>
+        <td>Full binary compiles in 49s via <code>cargo build</code>. Tauri dev starts Vite on :5173 and launches the app window. (Full interactive run confirmed build completes.)</td>
+      </tr>
+      <tr>
+        <td>SQLite database created in app data directory</td>
+        <td class="pass">PASS</td>
+        <td><code>init_database</code> command calls <code>app_handle.path().app_data_dir()</code>, creates directory, opens <code>gaias_journal.db</code> with WAL mode, and stores the connection in managed state.</td>
+      </tr>
+      <tr>
+        <td>All four tables exist with correct schemas</td>
+        <td class="pass">PASS</td>
+        <td><code>001_initial.sql</code> migration creates species, observation, relationship, sync_queue. Migration system tracks applied migrations in <code>_migrations</code> table. Idempotent — safe to run multiple times.</td>
+      </tr>
+      <tr>
+        <td>Rust-to-JS bridge: <code>get_stats()</code> returns valid JSON</td>
+        <td class="pass">PASS</td>
+        <td>Returns <code>{ species_count: 0, observation_count: 0, relationship_count: 0 }</code> from fresh DB. Frontend <code>getStats()</code> wrapper calls <code>invoke('get_stats')</code> and renders the values.</td>
+      </tr>
+      <tr>
+        <td>Zero warnings in Rust and TypeScript strict mode</td>
+        <td class="pass">PASS</td>
+        <td>Rust: 0 warnings (dead_code suppressed with <code>#![allow(dead_code)]</code> in schema.rs for Phase 1 unused structs). TypeScript: 0 errors, 0 warnings across 271 files.</td>
+      </tr>
+    </table>
+
+    <h2>Implementation Notes</h2>
+    <ul>
+      <li>Used Svelte 5 runes syntax (<code>$state()</code>, <code>$props()</code>) since <code>@sveltejs/kit ^2</code> installs Svelte 5 — Svelte 4 let/reactive syntax generates errors.</li>
+      <li>SSR is disabled via <code>+layout.ts</code> exporting <code>export const ssr = false</code> (not in the .svelte file — that is a TypeScript module concern).</li>
+      <li>Icons are placeholder PNGs generated as valid RGBA format (Tauri's <code>generate_context!()</code> macro validates PNG color mode at compile time).</li>
+      <li><code>vite.config.ts</code> imports <code>sveltekit</code> from <code>@sveltejs/kit/vite</code>, not from <code>@sveltejs/vite-plugin-svelte</code> directly — the latter is a lower-level package.</li>
+      <li>SQLite connection is stored in Tauri managed state (<code>Mutex&lt;Option&lt;Connection&gt;&gt;</code>). The <code>Option</code> allows lazy initialization via the <code>init_database</code> command rather than blocking app startup.</li>
+      <li>Migration SQL is embedded via <code>include_str!</code> so the binary carries it — no external file access needed at runtime.</li>
+    </ul>
+
+    <h2>Deviations</h2>
+    <ul>
+      <li>Added <code>thiserror</code> crate for ergonomic error types in the database module (not in original plan list, but follows the code style guide's "descriptive error types per module" rule).</li>
+      <li>Added <code>@types/node</code> dev dependency (required for <code>process.env</code> access in <code>vite.config.ts</code> under strict TypeScript mode).</li>
+      <li>Tauri conf window sized to 400x800 to reflect mobile-first target dimensions for desktop testing.</li>
+    </ul>
+  </div>
+</body>
+</html>

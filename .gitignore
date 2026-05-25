@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build
+build/
+dist/
+.svelte-kit/
+
+# Tauri
+src-tauri/target/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated sprites (cached, regenerable)
+assets/sprites/*.png
+
+# App data (local testing)
+*.db
+*.sqlite
