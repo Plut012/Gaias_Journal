@@ -29,6 +29,8 @@ fn main() {
             commands::identify::identify_species,
             commands::identify::confirm_identification,
             commands::identify::queue_identification,
+            commands::art::generate_pixel_art,
+            commands::art::get_art_status,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Gaia's Journal");

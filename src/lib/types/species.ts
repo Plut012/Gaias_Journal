@@ -39,3 +39,22 @@ export interface IdentificationResult {
 	matches: SpeciesMatch[];
 	observation_id: number;
 }
+
+export interface ArtRequest {
+	species_id: number;
+	common_name: string;
+	scientific_name: string;
+	taxonomy_class?: string;
+	user_photo_path: string;
+}
+
+export interface ArtResult {
+	species_id: number;
+	art_path: string;
+	generated_at: string;
+}
+
+export interface ArtStatus {
+	state: 'ready' | 'generating' | 'queued' | 'failed' | 'none';
+	art_path?: string;
+}

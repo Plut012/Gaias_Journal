@@ -113,3 +113,25 @@ pub struct CaptureResult {
     pub location: Option<GeoLocation>,
     pub season: String,
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ArtRequest {
+    pub species_id: i64,
+    pub common_name: String,
+    pub scientific_name: String,
+    pub taxonomy_class: Option<String>,
+    pub user_photo_path: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ArtResult {
+    pub species_id: i64,
+    pub art_path: String,
+    pub generated_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ArtStatus {
+    pub state: String, // "ready", "generating", "queued", "failed", "none"
+    pub art_path: Option<String>,
+}

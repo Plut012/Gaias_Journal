@@ -1,3 +1,4 @@
+pub mod art;
 pub mod capture;
 pub mod identify;
 

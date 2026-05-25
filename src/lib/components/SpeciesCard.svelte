@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { Species, SpeciesMatch } from '$lib/types/index.js';
+	import ArtPlaceholder from './ArtPlaceholder.svelte';
+	import PixelArtFrame from './PixelArtFrame.svelte';
 
 	interface Props {
 		species: SpeciesMatch | Species;
@@ -12,6 +14,11 @@
 
 	// Distinguish between SpeciesMatch and Species at runtime.
 	const isMatch = $derived('taxon_id' in species);
+
+	// pixel_art_path only exists on a confirmed Species record.
+	const pixelArtPath = $derived(
+		!isMatch ? (species as Species).pixel_art_path : undefined
+	);
 
 	// Extract taxonomy fields from either type.
 	const kingdom = $derived(
@@ -66,32 +73,49 @@
 	otherwise as a plain <div>.
 -->
 {#snippet cardContent()}
-	<div class="card-header">
-		<div class="names">
-			<span class="common-name">{species.common_name}</span>
-			<span class="scientific-name">{species.scientific_name}</span>
+	<div class="card-body">
+		<div class="art-column">
+			{#if pixelArtPath}
+				<PixelArtFrame
+					artPath={pixelArtPath}
+					conservation={conservationStatus}
+					size={48}
+					speciesName={species.common_name}
+				/>
+			{:else if !isMatch}
+				<ArtPlaceholder speciesName={species.common_name} size={48} />
+			{/if}
 		</div>
 
-		<div class="badges">
-			{#if confidence !== undefined}
-				<span class="confidence-badge">{Math.round(confidence * 100)}%</span>
-			{/if}
-			{#if conservationStatus}
-				<span
-					class="conservation-badge"
-					style:background-color={conservationColor(conservationStatus)}
-				>
-					{conservationStatus}
-				</span>
+		<div class="info-column">
+			<div class="card-header">
+				<div class="names">
+					<span class="common-name">{species.common_name}</span>
+					<span class="scientific-name">{species.scientific_name}</span>
+				</div>
+
+				<div class="badges">
+					{#if confidence !== undefined}
+						<span class="confidence-badge">{Math.round(confidence * 100)}%</span>
+					{/if}
+					{#if conservationStatus}
+						<span
+							class="conservation-badge"
+							style:background-color={conservationColor(conservationStatus)}
+						>
+							{conservationStatus}
+						</span>
+					{/if}
+				</div>
+			</div>
+
+			{#if taxonomyParts.length > 0}
+				<div class="taxonomy-breadcrumb">
+					{taxonomyParts.join(' › ')}
+				</div>
 			{/if}
 		</div>
 	</div>
-
-	{#if taxonomyParts.length > 0}
-		<div class="taxonomy-breadcrumb">
-			{taxonomyParts.join(' › ')}
-		</div>
-	{/if}
 {/snippet}
 
 {#if onclick}
@@ -118,6 +142,21 @@
 		transition: border-color 0.15s ease, background 0.15s ease;
 		text-align: left;
 		width: 100%;
+	}
+
+	.card-body {
+		display: flex;
+		gap: 0.75rem;
+		align-items: flex-start;
+	}
+
+	.art-column {
+		flex-shrink: 0;
+	}
+
+	.info-column {
+		flex: 1;
+		min-width: 0;
 	}
 
 	.species-card.selected {

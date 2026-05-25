@@ -63,3 +63,12 @@ pub fn get_species_by_taxon_id(conn: &Connection, taxon_id: i64) -> Result<Optio
         Err(e) => Err(e),
     }
 }
+
+/// Update the pixel_art_path field for a species record after successful generation.
+pub fn update_pixel_art_path(conn: &Connection, species_id: i64, art_path: &str) -> Result<(), DbError> {
+    conn.execute(
+        "UPDATE species SET pixel_art_path = ?1 WHERE id = ?2",
+        rusqlite::params![art_path, species_id],
+    )?;
+    Ok(())
+}

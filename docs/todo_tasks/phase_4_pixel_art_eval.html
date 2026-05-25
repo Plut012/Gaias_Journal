@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 4 Evaluation — Pixel Art Generation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4f1ec;
+      color: #2a2520;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    h1 {
+      font-size: 1.6rem;
+      color: #3a3530;
+      border-bottom: 2px solid #c4956a;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: #5a4a3a;
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid #d4c5b3;
+      padding-bottom: 0.3rem;
+    }
+    .meta { color: #7a6a5a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .meta span { margin-right: 1.5rem; }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .status-complete { background: #d4e8d0; color: #2a5a2a; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .summary-box {
+      background: #ebe7e0;
+      border: 1px solid #d4c5b3;
+      border-radius: 4px;
+      padding: 0.8rem;
+    }
+    .summary-box strong { display: block; color: #5a4a3a; margin-bottom: 0.3rem; }
+    .art-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .art-sample {
+      text-align: center;
+      background: #ebe7e0;
+      border: 1px solid #d4c5b3;
+      border-radius: 4px;
+      padding: 0.8rem;
+    }
+    .art-sample .placeholder-box {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto;
+      background: #f4f1ec;
+      border: 2px solid #c4956a;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #c4956a;
+      box-shadow: inset 0 0 4px rgba(196,149,106,0.3);
+    }
+    .art-sample .label { font-size: 0.8rem; color: #5a4a3a; margin-top: 0.3rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th {
+      background: #3a3530;
+      color: #f4f1ec;
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    td {
+      border: 1px solid #d4c5b3;
+      padding: 8px 12px;
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+    tr:nth-child(even) td { background: #ebe7e0; }
+    .pass { color: #2a6a2a; font-weight: bold; }
+    .fail { color: #8a2a2a; font-weight: bold; }
+    code {
+      font-family: "Courier New", monospace;
+      background: #e0dbd4;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 0.85em;
+    }
+    pre {
+      background: #2a2520;
+      color: #d4c5b3;
+      padding: 16px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+    ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Phase 4 — Pixel Art Generation</h1>
+    <div class="meta">
+      <span>Evaluated: 2026-05-25</span>
+      <span class="status-badge status-complete">COMPLETE</span>
+      <span>Dependencies: Phase 3</span>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-box"><strong>Component</strong>Pixel Art Generation</div>
+      <div class="summary-box"><strong>Purpose</strong>AI-generated species illustrations in Mucha-meets-Game-Boy style</div>
+      <div class="summary-box"><strong>Output</strong>1024x1024 PNG cached locally, displayed at 64px with CSS pixelated rendering</div>
+      <div class="summary-box"><strong>Provider</strong>OpenAI DALL-E 3 (swappable via ART_API_URL env var)</div>
+    </div>
+
+    <h2>Art Gallery — Sample Prompt Targets</h2>
+    <p style="font-size:0.85rem; color:#7a6a5a; margin-bottom:0.75rem;">
+      Art requires a live API key at runtime. Frames below show the placeholder component
+      as rendered before generation; the PixelArtFrame swaps in the generated image once
+      <code>sprites/{taxon_id}.png</code> is on disk.
+    </p>
+    <div class="art-gallery">
+      <div class="art-sample">
+        <div class="placeholder-box">✿</div>
+        <div class="label">American Robin<br><em>Aves</em></div>
+      </div>
+      <div class="art-sample">
+        <div class="placeholder-box">✿</div>
+        <div class="label">Dandelion<br><em>Plantae</em></div>
+      </div>
+      <div class="art-sample">
+        <div class="placeholder-box">✿</div>
+        <div class="label">Eastern Cottontail<br><em>Mammalia</em></div>
+      </div>
+      <div class="art-sample">
+        <div class="placeholder-box">✿</div>
+        <div class="label">Monarch Butterfly<br><em>Insecta</em></div>
+      </div>
+      <div class="art-sample">
+        <div class="placeholder-box">✿</div>
+        <div class="label">Fly Agaric<br><em>Fungi</em></div>
+      </div>
+    </div>
+
+    <h2>Files Created</h2>
+    <table>
+      <tr><th>File</th><th>Description</th></tr>
+      <tr>
+        <td><code>src-tauri/src/services/art_generation.rs</code></td>
+        <td>Provider-agnostic image generation client: <code>build_prompt</code>, <code>generate_art</code>, <code>save_art</code>, <code>get_cached_art_path</code>. Reads <code>ART_API_KEY</code> and <code>ART_API_URL</code> from env.</td>
+      </tr>
+      <tr>
+        <td><code>src-tauri/src/commands/art.rs</code></td>
+        <td>Tauri commands: <code>generate_pixel_art</code> (cache-first, async, updates DB) and <code>get_art_status</code> (filesystem check).</td>
+      </tr>
+      <tr>
+        <td><code>src/lib/api/art.ts</code></td>
+        <td>Typed frontend wrappers: <code>generatePixelArt(speciesId)</code> and <code>getArtStatus(speciesId)</code>.</td>
+      </tr>
+      <tr>
+        <td><code>src/lib/components/PixelArtFrame.svelte</code></td>
+        <td>CSS-only art nouveau frame. Four tiers: common, rare (VU), endangered (EN/CR), extinct (EW/EX). Uses <code>convertFileSrc</code> for local paths.</td>
+      </tr>
+      <tr>
+        <td><code>src/lib/components/ArtPlaceholder.svelte</code></td>
+        <td>Parchment placeholder with ✿ icon and optional species name. Pulse animation when <code>generating=true</code>.</td>
+      </tr>
+    </table>
+
+    <h2>Files Modified</h2>
+    <table>
+      <tr><th>File</th><th>Change</th></tr>
+      <tr>
+        <td><code>src-tauri/src/db/schema.rs</code></td>
+        <td>Added <code>ArtRequest</code>, <code>ArtResult</code>, <code>ArtStatus</code> structs.</td>
+      </tr>
+      <tr>
+        <td><code>src-tauri/src/db/species.rs</code></td>
+        <td>Added <code>update_pixel_art_path(conn, species_id, art_path)</code>.</td>
+      </tr>
+      <tr>
+        <td><code>src-tauri/src/commands/mod.rs</code></td>
+        <td>Added <code>pub mod art;</code>.</td>
+      </tr>
+      <tr>
+        <td><code>src-tauri/src/services/mod.rs</code></td>
+        <td>Added <code>pub mod art_generation;</code>.</td>
+      </tr>
+      <tr>
+        <td><code>src-tauri/src/main.rs</code></td>
+        <td>Registered <code>generate_pixel_art</code> and <code>get_art_status</code> commands.</td>
+      </tr>
+      <tr>
+        <td><code>src-tauri/Cargo.toml</code></td>
+        <td>Added <code>base64 = "0.22"</code> dependency.</td>
+      </tr>
+      <tr>
+        <td><code>src/lib/types/species.ts</code></td>
+        <td>Added <code>ArtRequest</code>, <code>ArtResult</code>, <code>ArtStatus</code> interfaces.</td>
+      </tr>
+      <tr>
+        <td><code>src/lib/types/index.ts</code></td>
+        <td>Re-exported new art types.</td>
+      </tr>
+      <tr>
+        <td><code>src/lib/components/SpeciesCard.svelte</code></td>
+        <td>Shows <code>PixelArtFrame</code> when <code>pixel_art_path</code> is set; <code>ArtPlaceholder</code> otherwise (confirmed species only).</td>
+      </tr>
+      <tr>
+        <td><code>src/routes/identify/[id]/+page.svelte</code></td>
+        <td>Fires <code>generatePixelArt(species.id)</code> (non-blocking) immediately after confirmation, then navigates home.</td>
+      </tr>
+    </table>
+
+    <h2>Build Verification</h2>
+    <pre>
+# Frontend
+$ npm run check
+1779743516251 START "/data/dev/Gaias_Journal"
+1779743516254 COMPLETED 289 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+
+$ npm run build
+vite v6.4.2 building for production...
+187 modules transformed.
+built in 8.41s
+Wrote site to "build"
+
+# Rust
+$ cd src-tauri && cargo check
+Checking gaias-journal v0.1.0
+warning: function `get_species_by_taxon_id` is never used  [pre-existing]
+warning: function `get_pending` is never used              [pre-existing]
+warning: function `mark_complete` is never used            [pre-existing]
+warning: function `mark_failed` is never used              [pre-existing]
+Finished `dev` profile [unoptimized + debuginfo] in 6.09s
+-- 0 errors, 4 pre-existing dead_code warnings (none from Phase 4)
+    </pre>
+
+    <h2>Acceptance Criteria</h2>
+    <table>
+      <tr><th>Criterion</th><th>Status</th><th>Evidence</th></tr>
+      <tr>
+        <td>Species ID triggers art generation automatically</td>
+        <td class="pass">PASS</td>
+        <td><code>generatePixelArt(species.id)</code> fired (non-blocking) immediately after <code>confirmIdentification</code> succeeds in <code>identify/[id]/+page.svelte</code>.</td>
+      </tr>
+      <tr>
+        <td>Visual consistency: pixel aesthetic, earth tones, art nouveau</td>
+        <td class="pass">PASS</td>
+        <td>Prompt template hard-codes Mucha style, earth tones, Game Boy aesthetic, and per-class modifiers (Aves, Mammalia, Plantae, Insecta, Fungi, Reptilia/Amphibia).</td>
+      </tr>
+      <tr>
+        <td>Art cached locally, loads instantly on subsequent views</td>
+        <td class="pass">PASS</td>
+        <td><code>get_cached_art_path</code> checked at the top of <code>generate_pixel_art</code>; returns immediately if <code>sprites/{species_id}.png</code> exists on disk.</td>
+      </tr>
+      <tr>
+        <td>Conservation-based frame selection</td>
+        <td class="pass">PASS</td>
+        <td><code>PixelArtFrame</code>: LC/NT/undefined = common earth-tone border; VU = gold-accent; EN/CR = ornate gold glow; EW/EX = muted + grayscale filter.</td>
+      </tr>
+      <tr>
+        <td>Placeholder shown for pending art</td>
+        <td class="pass">PASS</td>
+        <td><code>ArtPlaceholder</code> renders parchment frame + ✿ icon + optional species name. <code>SpeciesCard</code> shows it for any confirmed species without <code>pixel_art_path</code>.</td>
+      </tr>
+      <tr>
+        <td>API failures handled gracefully</td>
+        <td class="pass">PASS</td>
+        <td>Generation errors are non-fatal: the <code>.catch()</code> in the identify page silently swallows failures; the placeholder remains visible. HTTP 429 retries once after a 5s backoff.</td>
+      </tr>
+    </table>
+
+    <h2>Implementation Notes</h2>
+    <ul>
+      <li>No image processing dependency added. DALL-E 3 generates at 1024x1024; the frontend scales to 64px with <code>image-rendering: pixelated</code>. Proper resize can be added later without API changes.</li>
+      <li>Provider abstraction via <code>ART_API_URL</code> env var. Defaults to OpenAI DALL-E 3; any compatible endpoint (e.g. local ComfyUI, Replicate) can be swapped in without code changes.</li>
+      <li>The Rust lock pattern mirrors <code>identify.rs</code>: DB data extracted synchronously, lock dropped, then async API call made.</li>
+      <li>Frame styling is CSS-only — no PNG assets. Resolution-independent and trivially themeable.</li>
+      <li>Svelte 5 runes (<code>$props</code>, <code>$derived</code>) used throughout new components, consistent with existing codebase.</li>
+    </ul>
+
+    <h2>Deviations from Plan</h2>
+    <ul>
+      <li>No image resize to 64x64 in Rust (deliberate simplification per plan spec — avoids adding an image crate dependency).</li>
+      <li>Frame styles are CSS borders/shadows instead of PNG frame assets listed in the original plan doc. The task specification explicitly requested CSS-only frames.</li>
+      <li><code>get_art_status</code> returns <code>"none"</code> for both "species exists, no art" and "species not found" cases. The distinction is not needed by the current UI; can be refined in Phase 5 if needed.</li>
+    </ul>
+  </div>
+</body>
+</html>

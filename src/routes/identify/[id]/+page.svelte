@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
+	import { generatePixelArt } from '$lib/api/art.js';
 	import { identifySpecies, confirmIdentification, queueIdentification } from '$lib/api/identify.js';
 	import IdentifyResults from '$lib/components/IdentifyResults.svelte';
 	import { identifyState } from '$lib/stores/identify.js';
@@ -37,7 +38,11 @@
 		identifyState.status = 'confirming';
 
 		try {
-			await confirmIdentification(observationId, identifyState.selectedMatch);
+			const species = await confirmIdentification(observationId, identifyState.selectedMatch);
+			// Fire art generation in the background — don't await, don't block navigation.
+			generatePixelArt(species.id).catch(() => {
+				// Art generation failure is non-fatal; the placeholder will show instead.
+			});
 			identifyState.reset();
 			goto('/');
 		} catch (e) {
