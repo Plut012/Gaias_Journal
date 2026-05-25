@@ -15,3 +15,27 @@ export interface Species {
 	description?: string;
 	created_at: string;
 }
+
+export interface Taxonomy {
+	kingdom?: string;
+	phylum?: string;
+	class?: string;
+	order?: string;
+	family?: string;
+	genus?: string;
+}
+
+export interface SpeciesMatch {
+	taxon_id: number;
+	common_name: string;
+	scientific_name: string;
+	confidence: number;
+	taxonomy: Taxonomy;
+	conservation_status?: string;
+	photo_url?: string;
+}
+
+export interface IdentificationResult {
+	matches: SpeciesMatch[];
+	observation_id: number;
+}

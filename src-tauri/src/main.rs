@@ -26,6 +26,9 @@ fn main() {
             commands::capture::save_photo_from_path,
             commands::capture::get_location,
             commands::capture::save_capture,
+            commands::identify::identify_species,
+            commands::identify::confirm_identification,
+            commands::identify::queue_identification,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Gaia's Journal");

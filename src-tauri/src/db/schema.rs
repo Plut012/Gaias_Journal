@@ -25,7 +25,7 @@ pub struct Species {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Observation {
     pub id: i64,
-    pub species_id: i64,
+    pub species_id: Option<i64>,
     pub photo_path: String,
     pub latitude: Option<f64>,
     pub longitude: Option<f64>,
@@ -35,6 +35,33 @@ pub struct Observation {
     pub notes: Option<String>,
     pub weather: Option<String>,
     pub pending_sync: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Taxonomy {
+    pub kingdom: Option<String>,
+    pub phylum: Option<String>,
+    pub class: Option<String>,
+    pub order: Option<String>,
+    pub family: Option<String>,
+    pub genus: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SpeciesMatch {
+    pub taxon_id: i64,
+    pub common_name: String,
+    pub scientific_name: String,
+    pub confidence: f64,
+    pub taxonomy: Taxonomy,
+    pub conservation_status: Option<String>,
+    pub photo_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct IdentificationResult {
+    pub matches: Vec<SpeciesMatch>,
+    pub observation_id: i64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

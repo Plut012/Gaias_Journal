@@ -1,5 +1,6 @@
 pub mod observation;
 pub mod schema;
+pub mod species;
 
 use rusqlite::{Connection, Result as SqlResult};
 use std::path::Path;

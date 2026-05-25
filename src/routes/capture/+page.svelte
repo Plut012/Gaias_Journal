@@ -12,11 +12,9 @@
 		// captureState.status is already set to 'previewing' by CameraView.
 	}
 
-	function handleIdentify(_observationId: number) {
-		// Observation saved — go home.  Phase 3 will handle navigation to
-		// the identification flow instead.
+	function handleIdentify(observationId: number) {
 		captureState.reset();
-		goto('/');
+		goto(`/identify/${observationId}`);
 	}
 
 	function handleRetake() {

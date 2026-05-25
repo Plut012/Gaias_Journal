@@ -23,7 +23,6 @@ pub fn insert_pending_observation(
 }
 
 /// Fetch a single observation by its primary-key ID.
-#[allow(dead_code)]
 pub fn get_observation(conn: &Connection, id: i64) -> Result<Observation, DbError> {
     let obs = conn.query_row(
         "SELECT id, species_id, photo_path, latitude, longitude, altitude,
@@ -33,7 +32,7 @@ pub fn get_observation(conn: &Connection, id: i64) -> Result<Observation, DbErro
         |row| {
             Ok(Observation {
                 id: row.get(0)?,
-                species_id: row.get::<_, Option<i64>>(1)?.unwrap_or(0),
+                species_id: row.get::<_, Option<i64>>(1)?,
                 photo_path: row.get(2)?,
                 latitude: row.get(3)?,
                 longitude: row.get(4)?,
@@ -47,4 +46,13 @@ pub fn get_observation(conn: &Connection, id: i64) -> Result<Observation, DbErro
         },
     )?;
     Ok(obs)
+}
+
+/// Update the species_id on an observation after identification is confirmed.
+pub fn link_species(conn: &Connection, observation_id: i64, species_id: i64) -> Result<(), DbError> {
+    conn.execute(
+        "UPDATE observation SET species_id = ?1 WHERE id = ?2",
+        rusqlite::params![species_id, observation_id],
+    )?;
+    Ok(())
 }

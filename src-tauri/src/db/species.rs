@@ -1,0 +1,65 @@
+//! Database operations for the `species` table.
+
+use crate::db::schema::{Species, SpeciesMatch};
+use crate::db::DbError;
+use rusqlite::Connection;
+
+/// Insert a species from iNaturalist match data, or return the existing record if
+/// a species with the same taxon_id (used as primary key) already exists.
+pub fn upsert_species(conn: &Connection, match_data: &SpeciesMatch) -> Result<Species, DbError> {
+    conn.execute(
+        "INSERT OR IGNORE INTO species
+            (id, common_name, scientific_name, kingdom, phylum, class, order_name, family, genus, conservation)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+        rusqlite::params![
+            match_data.taxon_id,
+            match_data.common_name,
+            match_data.scientific_name,
+            match_data.taxonomy.kingdom,
+            match_data.taxonomy.phylum,
+            match_data.taxonomy.class,
+            match_data.taxonomy.order,
+            match_data.taxonomy.family,
+            match_data.taxonomy.genus,
+            match_data.conservation_status,
+        ],
+    )?;
+    get_species(conn, match_data.taxon_id)
+}
+
+/// Fetch a species by its primary-key ID (which equals the iNaturalist taxon_id).
+pub fn get_species(conn: &Connection, id: i64) -> Result<Species, DbError> {
+    let species = conn.query_row(
+        "SELECT id, common_name, scientific_name, kingdom, phylum, class, order_name,
+                family, genus, conservation, pixel_art_path, description, created_at
+         FROM species WHERE id = ?1",
+        [id],
+        |row| {
+            Ok(Species {
+                id: row.get(0)?,
+                common_name: row.get(1)?,
+                scientific_name: row.get(2)?,
+                kingdom: row.get(3)?,
+                phylum: row.get(4)?,
+                class: row.get(5)?,
+                order_name: row.get(6)?,
+                family: row.get(7)?,
+                genus: row.get(8)?,
+                conservation: row.get(9)?,
+                pixel_art_path: row.get(10)?,
+                description: row.get(11)?,
+                created_at: row.get(12)?,
+            })
+        },
+    )?;
+    Ok(species)
+}
+
+/// Fetch a species by its iNaturalist taxon_id, returning None if not found.
+pub fn get_species_by_taxon_id(conn: &Connection, taxon_id: i64) -> Result<Option<Species>, DbError> {
+    match get_species(conn, taxon_id) {
+        Ok(s) => Ok(Some(s)),
+        Err(DbError::Sqlite(rusqlite::Error::QueryReturnedNoRows)) => Ok(None),
+        Err(e) => Err(e),
+    }
+}

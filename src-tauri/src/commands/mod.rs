@@ -1,4 +1,5 @@
 pub mod capture;
+pub mod identify;
 
 use crate::db::{count_rows, open_and_migrate};
 use crate::db::schema::JournalStats;

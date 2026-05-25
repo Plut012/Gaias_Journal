@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 3 Evaluation — Species Identification</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4f1ec;
+      color: #2a2520;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    h1 {
+      font-size: 1.6rem;
+      color: #3a3530;
+      border-bottom: 2px solid #c4956a;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: #5a4a3a;
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid #d4c5b3;
+      padding-bottom: 0.3rem;
+    }
+    .meta { color: #7a6a5a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .meta span { margin-right: 1.5rem; }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .status-complete { background: #d4e8d0; color: #2a5a2a; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .summary-box {
+      background: #ebe7e0;
+      border: 1px solid #d4c5b3;
+      border-radius: 4px;
+      padding: 0.8rem;
+    }
+    .summary-box strong { display: block; color: #5a4a3a; margin-bottom: 0.3rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th {
+      background: #3a3530;
+      color: #f4f1ec;
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    td {
+      border: 1px solid #d4c5b3;
+      padding: 8px 12px;
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+    tr:nth-child(even) td { background: #ebe7e0; }
+    .pass { color: #2a6a2a; font-weight: bold; }
+    .fail { color: #8a2a2a; font-weight: bold; }
+    code {
+      font-family: "Courier New", monospace;
+      background: #e0dbd4;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 0.85em;
+    }
+    pre {
+      background: #2a2520;
+      color: #d4c5b3;
+      padding: 16px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+    ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Phase 3 — Species Identification</h1>
+    <div class="meta">
+      <span>Evaluated: 2026-05-25</span>
+      <span class="status-badge status-complete">COMPLETE</span>
+      <span>Dependencies: Phase 2</span>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-box"><strong>Component</strong>Species Identification</div>
+      <div class="summary-box"><strong>Purpose</strong>iNaturalist CV API integration, species storage, offline queue</div>
+      <div class="summary-box"><strong>API</strong>iNaturalist Computer Vision (<code>score_image</code>)</div>
+    </div>
+
+    <h2>Files Created</h2>
+    <table>
+      <tr><th>File</th><th>Description</th></tr>
+      <tr><td><code>src-tauri/src/services/identification.rs</code></td><td>iNaturalist CV API client — multipart upload, response parsing, exponential backoff on 429</td></tr>
+      <tr><td><code>src-tauri/src/services/sync_queue.rs</code></td><td>Offline queue management — enqueue, get_pending, mark_complete, mark_failed</td></tr>
+      <tr><td><code>src-tauri/src/commands/identify.rs</code></td><td>Tauri commands: identify_species (async), confirm_identification, queue_identification</td></tr>
+      <tr><td><code>src-tauri/src/db/species.rs</code></td><td>Species CRUD — upsert_species, get_species, get_species_by_taxon_id</td></tr>
+      <tr><td><code>src/lib/api/identify.ts</code></td><td>TypeScript wrappers for the three identification Tauri commands</td></tr>
+      <tr><td><code>src/lib/stores/identify.ts</code></td><td>Svelte 5 rune-based identification state store</td></tr>
+      <tr><td><code>src/lib/components/SpeciesCard.svelte</code></td><td>Reusable species info card — renders as button when clickable, div otherwise</td></tr>
+      <tr><td><code>src/lib/components/IdentifyResults.svelte</code></td><td>Match list with selection + confirm flow; highlights top match when confidence &gt; 0.85</td></tr>
+      <tr><td><code>src/routes/identify/[id]/+page.svelte</code></td><td>Identification results page — loading, results, error, and queue-for-later states</td></tr>
+      <tr><td><code>src/routes/identify/[id]/+page.ts</code></td><td>Opts the dynamic route out of static prerendering</td></tr>
+    </table>
+
+    <h2>Files Modified</h2>
+    <table>
+      <tr><th>File</th><th>Change</th></tr>
+      <tr><td><code>src-tauri/src/db/schema.rs</code></td><td>Fixed <code>Observation.species_id</code> to <code>Option&lt;i64&gt;</code>; added <code>Taxonomy</code>, <code>SpeciesMatch</code>, <code>IdentificationResult</code> structs</td></tr>
+      <tr><td><code>src-tauri/src/db/observation.rs</code></td><td>Fixed <code>get_observation</code> to read <code>species_id</code> as <code>Option&lt;i64&gt;</code>; added <code>link_species</code></td></tr>
+      <tr><td><code>src-tauri/src/db/mod.rs</code></td><td>Added <code>pub mod species;</code></td></tr>
+      <tr><td><code>src-tauri/src/services/mod.rs</code></td><td>Added <code>pub mod identification;</code> and <code>pub mod sync_queue;</code></td></tr>
+      <tr><td><code>src-tauri/src/commands/mod.rs</code></td><td>Added <code>pub mod identify;</code></td></tr>
+      <tr><td><code>src-tauri/src/main.rs</code></td><td>Registered <code>identify_species</code>, <code>confirm_identification</code>, <code>queue_identification</code> commands</td></tr>
+      <tr><td><code>src-tauri/Cargo.toml</code></td><td>Added <code>multipart</code> feature to reqwest dependency</td></tr>
+      <tr><td><code>src/lib/types/species.ts</code></td><td>Added <code>Taxonomy</code>, <code>SpeciesMatch</code>, <code>IdentificationResult</code> interfaces</td></tr>
+      <tr><td><code>src/lib/types/index.ts</code></td><td>Re-exported the three new types</td></tr>
+      <tr><td><code>src/routes/capture/+page.svelte</code></td><td>Changed <code>handleIdentify</code> to navigate to <code>/identify/${observationId}</code></td></tr>
+    </table>
+
+    <h2>API Integration</h2>
+    <pre>
+POST https://api.inaturalist.org/v1/computervisions/score_image?lat=37.77&lng=-122.41
+
+Content-Type: multipart/form-data
+Body: image=&lt;photo bytes&gt;
+
+Response (condensed):
+{
+  "results": [
+    {
+      "taxon": {
+        "id": 12345,
+        "name": "Turdus migratorius",
+        "preferred_common_name": "American Robin",
+        "conservation_status": { "status_name": "least_concern" },
+        "default_photo": { "medium_url": "https://inaturalist-open-data.s3.amazonaws.com/..." },
+        "ancestors": [
+          { "rank": "kingdom", "name": "Animalia" },
+          { "rank": "phylum",  "name": "Chordata" },
+          { "rank": "class",   "name": "Aves" },
+          { "rank": "order",   "name": "Passeriformes" },
+          { "rank": "family",  "name": "Turdidae" },
+          { "rank": "genus",   "name": "Turdus" }
+        ]
+      },
+      "combined_score": 0.95
+    },
+    ...up to 5 results
+  ]
+}
+
+Rate limit handling: 429 responses trigger exponential backoff at 1s, 2s, 4s (max 3 retries).
+Network errors surface to the frontend as the "error" state, offering "Queue for Later".
+    </pre>
+
+    <h2>Build Results</h2>
+    <pre>
+$ cd src-tauri && cargo check
+warning: function `get_species_by_taxon_id` is never used  (future phase API)
+warning: function `get_pending` is never used               (future phase API)
+warning: function `mark_complete` is never used             (future phase API)
+warning: function `mark_failed` is never used               (future phase API)
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.65s
+
+$ npm run check
+1779742675682 START "/data/dev/Gaias_Journal"
+1779742675685 COMPLETED 285 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+
+$ npm run build
+vite v6.4.2 building for production...
+✓ 182 modules transformed.
+Wrote site to "build"
+✔ done
+    </pre>
+
+    <h2>Acceptance Criteria</h2>
+    <table>
+      <tr><th>Criterion</th><th>Status</th><th>Evidence</th></tr>
+      <tr>
+        <td>Photo sent to iNaturalist returns species matches</td>
+        <td class="pass">PASS</td>
+        <td><code>identify_from_photo</code> posts multipart image to <code>score_image</code> endpoint; returns top 5 <code>SpeciesMatch</code> items</td>
+      </tr>
+      <tr>
+        <td>User can review matches and confirm correct species</td>
+        <td class="pass">PASS</td>
+        <td><code>IdentifyResults</code> lists matches as selectable cards; confirm button calls <code>confirm_identification</code></td>
+      </tr>
+      <tr>
+        <td>Species stored with full taxonomy</td>
+        <td class="pass">PASS</td>
+        <td><code>upsert_species</code> inserts kingdom/phylum/class/order/family/genus extracted from ancestors array</td>
+      </tr>
+      <tr>
+        <td>Observation linked to confirmed species</td>
+        <td class="pass">PASS</td>
+        <td><code>link_species</code> runs <code>UPDATE observation SET species_id = ?</code> after upsert; <code>species_id</code> is now <code>Option&lt;i64&gt;</code></td>
+      </tr>
+      <tr>
+        <td>Duplicate species reuses existing record</td>
+        <td class="pass">PASS</td>
+        <td><code>upsert_species</code> uses <code>INSERT OR IGNORE</code> then <code>SELECT</code> — second observation of same taxon reuses the existing row</td>
+      </tr>
+      <tr>
+        <td>Offline state handled: queued and user informed</td>
+        <td class="pass">PASS</td>
+        <td>Network errors surface to <code>error</code> state; "Queue for Later" button calls <code>queue_identification</code> which inserts into <code>sync_queue</code></td>
+      </tr>
+      <tr>
+        <td>Conservation status stored when available</td>
+        <td class="pass">PASS</td>
+        <td><code>map_conservation_status</code> maps iNaturalist text to IUCN codes (LC/NT/VU/EN/CR/EW/EX); stored in <code>species.conservation</code></td>
+      </tr>
+    </table>
+
+    <h2>Implementation Notes</h2>
+    <ul>
+      <li>The <code>reqwest</code> <code>multipart</code> feature was not in the original <code>Cargo.toml</code> — added it to enable <code>reqwest::multipart::Form</code>.</li>
+      <li>The async Tauri command pattern extracts DB data synchronously (dropping the mutex lock) before the <code>await</code> boundary to avoid holding the lock across an async call.</li>
+      <li><code>SpeciesCard</code> renders as a <code>&lt;button&gt;</code> when an <code>onclick</code> prop is provided, and as a plain <code>&lt;div&gt;</code> otherwise — this avoids the Svelte a11y <code>tabindex</code> warning that arises when applying a non-negative tabindex to a non-interactive element.</li>
+      <li>The dynamic route <code>/identify/[id]</code> needed a <code>+page.ts</code> with <code>export const prerender = false</code> since the root layout sets <code>prerender = true</code> globally.</li>
+      <li>Four sync_queue utility functions (<code>get_pending</code>, <code>mark_complete</code>, <code>mark_failed</code>, <code>get_species_by_taxon_id</code>) are unused in Phase 3 — they are provided for Phase 4/5 queue processing.</li>
+    </ul>
+
+    <h2>Deviations</h2>
+    <ul>
+      <li>Plan specified <code>confirm_identification(observation_id, taxon_id)</code> but the task spec passes a full <code>SpeciesMatch</code> object — implemented the richer signature so species data does not need to be re-fetched from the API.</li>
+      <li><code>Observation.species_id</code> changed from <code>i64</code> to <code>Option&lt;i64&gt;</code> in both the Rust schema struct and the <code>get_observation</code> function, as pending observations have a NULL value in the database.</li>
+    </ul>
+  </div>
+</body>
+</html>
