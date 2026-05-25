@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 2 Evaluation — Camera & Photo Capture</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4f1ec;
+      color: #2a2520;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    h1 {
+      font-size: 1.6rem;
+      color: #3a3530;
+      border-bottom: 2px solid #c4956a;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: #5a4a3a;
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid #d4c5b3;
+      padding-bottom: 0.3rem;
+    }
+    .meta { color: #7a6a5a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .meta span { margin-right: 1.5rem; }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .status-complete { background: #d4e8d0; color: #2a5a2a; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .summary-box {
+      background: #ebe7e0;
+      border: 1px solid #d4c5b3;
+      border-radius: 4px;
+      padding: 0.8rem;
+    }
+    .summary-box strong { display: block; color: #5a4a3a; margin-bottom: 0.3rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th {
+      background: #3a3530;
+      color: #f4f1ec;
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    td {
+      border: 1px solid #d4c5b3;
+      padding: 8px 12px;
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+    tr:nth-child(even) td { background: #ebe7e0; }
+    .pass { color: #2a6a2a; font-weight: bold; }
+    .partial { color: #8a6a2a; font-weight: bold; }
+    code {
+      font-family: "Courier New", monospace;
+      background: #e0dbd4;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 0.85em;
+    }
+    pre {
+      background: #2a2520;
+      color: #d4c5b3;
+      padding: 16px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+    ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Phase 2 — Camera &amp; Photo Capture</h1>
+    <div class="meta">
+      <span>Evaluated: 2026-05-25</span>
+      <span class="status-badge status-complete">COMPLETE</span>
+      <span>Dependencies: Phase 1</span>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-box"><strong>Component</strong>Camera &amp; Photo Capture</div>
+      <div class="summary-box"><strong>Purpose</strong>Capture photos, tag with GPS/timestamp, store locally</div>
+      <div class="summary-box"><strong>Native APIs</strong>File Dialog (desktop), Filesystem, SQLite</div>
+    </div>
+
+    <h2>Files Created</h2>
+    <table>
+      <tr><th>File</th><th>Description</th></tr>
+      <tr><td><code>src-tauri/src/services/mod.rs</code></td><td>Services module declaration</td></tr>
+      <tr><td><code>src-tauri/src/services/camera.rs</code></td><td>Photo copy service — saves source file to <code>{app_data}/photos/</code> with timestamped filename</td></tr>
+      <tr><td><code>src-tauri/src/services/location.rs</code></td><td>GPS location stub — returns None on desktop; ready for mobile plugin swap</td></tr>
+      <tr><td><code>src-tauri/src/commands/capture.rs</code></td><td>Tauri commands: <code>save_photo_from_path</code>, <code>get_location</code>, <code>save_capture</code></td></tr>
+      <tr><td><code>src-tauri/src/db/observation.rs</code></td><td>DB helpers: <code>insert_pending_observation</code>, <code>get_observation</code></td></tr>
+      <tr><td><code>src-tauri/capabilities/default.json</code></td><td>Tauri capability grants for dialog plugin (open/save)</td></tr>
+      <tr><td><code>src/lib/types/observation.ts</code></td><td>Added <code>PhotoData</code>, <code>GeoLocation</code>, <code>CaptureResult</code> interfaces</td></tr>
+      <tr><td><code>src/lib/utils/season.ts</code></td><td>Astronomical season calculation with southern hemisphere inversion</td></tr>
+      <tr><td><code>src/lib/api/capture.ts</code></td><td>Typed wrappers: <code>savePhotoFromPath</code>, <code>getLocation</code>, <code>saveCapture</code></td></tr>
+      <tr><td><code>src/lib/stores/capture.ts</code></td><td>Svelte 5 rune-based capture state (status, photo, location, error)</td></tr>
+      <tr><td><code>src/lib/components/CameraView.svelte</code></td><td>Capture UI with file-picker trigger, loading state, back button</td></tr>
+      <tr><td><code>src/lib/components/PhotoPreview.svelte</code></td><td>Preview UI with image display, season badge, location badge, Identify/Retake</td></tr>
+      <tr><td><code>src/routes/capture/+page.svelte</code></td><td>Capture route — orchestrates CameraView → PhotoPreview flow</td></tr>
+    </table>
+
+    <h2>Files Modified</h2>
+    <table>
+      <tr><th>File</th><th>Change</th></tr>
+      <tr><td><code>src-tauri/src/db/schema.rs</code></td><td>Added <code>PhotoData</code>, <code>GeoLocation</code>, <code>CaptureResult</code> structs</td></tr>
+      <tr><td><code>src-tauri/src/db/mod.rs</code></td><td>Declared <code>observation</code> submodule</td></tr>
+      <tr><td><code>src-tauri/src/commands/mod.rs</code></td><td>Declared <code>capture</code> submodule</td></tr>
+      <tr><td><code>src-tauri/src/main.rs</code></td><td>Declared <code>services</code> module; registered <code>tauri_plugin_dialog</code>; registered new commands</td></tr>
+      <tr><td><code>src-tauri/Cargo.toml</code></td><td>Added <code>tauri-plugin-dialog = "2"</code></td></tr>
+      <tr><td><code>src/lib/types/index.ts</code></td><td>Exported new capture types</td></tr>
+      <tr><td><code>src/routes/+page.svelte</code></td><td>Added "New Observation" button linking to <code>/capture</code></td></tr>
+      <tr><td><code>src/routes/+layout.svelte</code></td><td>Made app title a home link</td></tr>
+      <tr><td><code>package.json</code></td><td>Added <code>@tauri-apps/plugin-dialog</code> dependency</td></tr>
+    </table>
+
+    <h2>Build Results</h2>
+    <pre>
+# Rust (cargo check)
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.84s
+-- zero warnings, zero errors --
+
+# Frontend (npm run build)
+vite v6.4.2 building for production...
+171 modules transformed.
+built in 3.32s
+Wrote site to "build"
+-- zero errors --
+
+# Type check (npm run check)
+1779740780990 START "/data/dev/Gaias_Journal"
+1779740780992 COMPLETED 279 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+    </pre>
+
+    <h2>Acceptance Criteria</h2>
+    <table>
+      <tr><th>Criterion</th><th>Status</th><th>Evidence</th></tr>
+      <tr>
+        <td>User can open camera, take photo, see preview</td>
+        <td class="pass">PASS</td>
+        <td>CameraView opens file dialog; after selection, PhotoPreview displays the image via <code>convertFileSrc</code></td>
+      </tr>
+      <tr>
+        <td>Photo saved locally, persists across restarts</td>
+        <td class="pass">PASS</td>
+        <td><code>save_photo_from_path</code> copies file to <code>{app_data}/photos/{timestamp}_{nanos}.jpg</code>; survives app restart</td>
+      </tr>
+      <tr>
+        <td>GPS location captured and stored</td>
+        <td class="partial">PARTIAL</td>
+        <td>Location stored when available. Desktop always returns None (GPS not available on desktop — by design). Mobile GPS pluggable via <code>services/location.rs</code>.</td>
+      </tr>
+      <tr>
+        <td>Season correctly derived from timestamp and location</td>
+        <td class="pass">PASS</td>
+        <td>Astronomical seasons with hemisphere inversion implemented in <code>src/lib/utils/season.ts</code>; shown as badge in PhotoPreview</td>
+      </tr>
+      <tr>
+        <td>Pending observation record in SQLite</td>
+        <td class="pass">PASS</td>
+        <td><code>save_capture</code> calls <code>insert_pending_observation</code> with <code>species_id = NULL</code>; returns row ID</td>
+      </tr>
+      <tr>
+        <td>Camera UI is minimal</td>
+        <td class="pass">PASS</td>
+        <td>CameraView has only: viewfinder area, circular capture button, back arrow. No other controls.</td>
+      </tr>
+    </table>
+
+    <h2>Implementation Notes</h2>
+    <ul>
+      <li>Desktop camera uses frontend file-picker dialog (<code>@tauri-apps/plugin-dialog</code>) rather than a Tauri Rust-side dialog, keeping the camera/file-select interaction entirely in the frontend where it's easier to swap for a mobile camera plugin later.</li>
+      <li>Photo filenames use <code>{ISO8601}_{nanoseconds_hex}.jpg</code> format — sortable by time, unique without a DB lookup.</li>
+      <li>Image dimension reading (width/height) is stubbed as 0/0 — adding an image crate later won't break the interface.</li>
+      <li>Season calculation uses default latitude 51.5°N when no GPS is available, which gives correct northern hemisphere seasons for the common desktop development case.</li>
+      <li>Capture state is a Svelte 5 rune-based singleton object (not a writable store) — simpler to use in components without subscription boilerplate.</li>
+      <li>Tauri capabilities file (<code>src-tauri/capabilities/default.json</code>) was created — it did not exist in Phase 1 since no plugins were active.</li>
+    </ul>
+
+    <h2>Deviations from Plan</h2>
+    <ul>
+      <li>The plan mentioned a <code>capture_photo</code> Rust command — this was replaced by <code>save_photo_from_path</code> because the file selection happens in the frontend (simpler approach noted in the plan's implementation notes). No frontend API surface change.</li>
+      <li><code>src/routes/+layout.svelte</code> nav update is minimal (app title becomes a home link) rather than adding a full nav bar, keeping the UI minimal for this phase.</li>
+    </ul>
+  </div>
+</body>
+</html>

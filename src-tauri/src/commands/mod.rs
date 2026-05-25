@@ -1,3 +1,5 @@
+pub mod capture;
+
 use crate::db::{count_rows, open_and_migrate};
 use crate::db::schema::JournalStats;
 use crate::AppState;

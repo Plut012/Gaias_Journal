@@ -20,7 +20,9 @@
 <div class="app-frame">
 	<header class="app-header">
 		<div class="header-ornament left" aria-hidden="true">&#10022;</div>
-		<h1 class="app-title">Gaia's Journal</h1>
+		<a href="/" class="app-title-link">
+			<h1 class="app-title">Gaia's Journal</h1>
+		</a>
 		<div class="header-ornament right" aria-hidden="true">&#10022;</div>
 	</header>
 
@@ -73,11 +75,19 @@
 		background: #ebe7e0;
 	}
 
+	.app-title-link {
+		text-decoration: none;
+	}
+
 	.app-title {
 		font-size: 1.5rem;
 		font-weight: normal;
 		color: #3a3025;
 		letter-spacing: 0.05em;
+	}
+
+	.app-title-link:hover .app-title {
+		color: #5a4a3a;
 	}
 
 	.header-ornament {

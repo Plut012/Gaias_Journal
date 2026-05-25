@@ -13,3 +13,23 @@ export interface Observation {
 	weather?: string;
 	pending_sync: boolean;
 }
+
+export interface PhotoData {
+	file_path: string;
+	timestamp: string;
+	width: number;
+	height: number;
+}
+
+export interface GeoLocation {
+	latitude: number;
+	longitude: number;
+	altitude?: number;
+	accuracy?: number;
+}
+
+export interface CaptureResult {
+	photo: PhotoData;
+	location: GeoLocation | null;
+	season: string;
+}

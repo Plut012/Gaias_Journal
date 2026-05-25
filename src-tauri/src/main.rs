@@ -3,6 +3,7 @@
 
 mod commands;
 mod db;
+mod services;
 
 use rusqlite::Connection;
 use std::sync::Mutex;
@@ -15,12 +16,16 @@ pub struct AppState {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .manage(AppState {
             conn: Mutex::new(None),
         })
         .invoke_handler(tauri::generate_handler![
             commands::init_database,
             commands::get_stats,
+            commands::capture::save_photo_from_path,
+            commands::capture::get_location,
+            commands::capture::save_capture,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Gaia's Journal");

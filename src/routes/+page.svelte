@@ -47,6 +47,7 @@
 
 	<div class="cta">
 		<p class="cta-text">Go outside. Look closely.</p>
+		<a href="/capture" class="capture-link">New Observation</a>
 	</div>
 </section>
 
@@ -116,11 +117,32 @@
 	.cta {
 		text-align: center;
 		margin-top: 1rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
 	}
 
 	.cta-text {
 		font-size: 0.95rem;
 		color: #5a7a5a;
 		font-style: italic;
+	}
+
+	.capture-link {
+		display: inline-block;
+		padding: 0.75rem 2rem;
+		background: #3a5a3a;
+		border: 1px solid #2a4a2a;
+		border-radius: 4px;
+		color: #f4f1ec;
+		text-decoration: none;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 1rem;
+		transition: background 0.15s ease;
+	}
+
+	.capture-link:hover {
+		background: #4a7a4a;
 	}
 </style>

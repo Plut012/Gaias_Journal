@@ -1,5 +1,5 @@
 export type { ConservationStatus, Species } from './species.js';
-export type { Observation, Season } from './observation.js';
+export type { CaptureResult, GeoLocation, Observation, PhotoData, Season } from './observation.js';
 export type {
 	EcologyGraph,
 	EcologyNode,

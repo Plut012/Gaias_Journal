@@ -63,3 +63,26 @@ pub struct JournalStats {
     pub observation_count: i64,
     pub relationship_count: i64,
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PhotoData {
+    pub file_path: String,
+    pub timestamp: String,
+    pub width: u32,
+    pub height: u32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GeoLocation {
+    pub latitude: f64,
+    pub longitude: f64,
+    pub altitude: Option<f64>,
+    pub accuracy: Option<f64>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CaptureResult {
+    pub photo: PhotoData,
+    pub location: Option<GeoLocation>,
+    pub season: String,
+}

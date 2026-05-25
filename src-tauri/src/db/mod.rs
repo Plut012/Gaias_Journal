@@ -1,3 +1,4 @@
+pub mod observation;
 pub mod schema;
 
 use rusqlite::{Connection, Result as SqlResult};
