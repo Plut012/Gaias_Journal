@@ -47,7 +47,10 @@
 
 	<div class="cta">
 		<p class="cta-text">Go outside. Look closely.</p>
-		<a href="/capture" class="capture-link">New Observation</a>
+		<div class="cta-buttons">
+			<a href="/capture" class="capture-link">New Observation</a>
+			<a href="/journal" class="journal-link">View Journal</a>
+		</div>
 	</div>
 </section>
 
@@ -129,6 +132,13 @@
 		font-style: italic;
 	}
 
+	.cta-buttons {
+		display: flex;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
 	.capture-link {
 		display: inline-block;
 		padding: 0.75rem 2rem;
@@ -144,5 +154,25 @@
 
 	.capture-link:hover {
 		background: #4a7a4a;
+	}
+
+	.journal-link {
+		display: inline-block;
+		padding: 0.75rem 2rem;
+		background: transparent;
+		border: 1px solid #c4956a;
+		border-radius: 4px;
+		color: #5a4a3a;
+		text-decoration: none;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 1rem;
+		transition:
+			background 0.15s ease,
+			color 0.15s ease;
+	}
+
+	.journal-link:hover {
+		background: #f0ebe4;
+		color: #3a3025;
 	}
 </style>

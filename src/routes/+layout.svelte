@@ -25,6 +25,11 @@
 		</a>
 		<div class="header-ornament right" aria-hidden="true">&#10022;</div>
 	</header>
+	<nav class="app-nav">
+		<a href="/journal" class="nav-link">Journal</a>
+		<span class="nav-sep" aria-hidden="true">·</span>
+		<a href="/capture" class="nav-link">Capture</a>
+	</nav>
 
 	<main class="app-content">
 		{#if dbError}
@@ -94,6 +99,34 @@
 		color: #c4956a;
 		font-size: 1.2rem;
 		line-height: 1;
+	}
+
+	.app-nav {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.4rem 1rem;
+		background: #e8e4dc;
+		border-bottom: 1px solid #d4c5b3;
+	}
+
+	.nav-link {
+		font-size: 0.82rem;
+		color: #7a6a5a;
+		text-decoration: none;
+		letter-spacing: 0.05em;
+		padding: 0.1rem 0.3rem;
+		transition: color 0.1s ease;
+	}
+
+	.nav-link:hover {
+		color: #c4956a;
+	}
+
+	.nav-sep {
+		color: #c4956a;
+		font-size: 0.7rem;
 	}
 
 	.app-content {

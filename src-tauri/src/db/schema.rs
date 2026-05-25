@@ -135,3 +135,35 @@ pub struct ArtStatus {
     pub state: String, // "ready", "generating", "queued", "failed", "none"
     pub art_path: Option<String>,
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct JournalEntry {
+    pub species: Species,
+    pub observation_count: i64,
+    pub first_seen: String,
+    pub last_seen: String,
+    pub seasons_observed: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SpeciesDetail {
+    pub species: Species,
+    pub observations: Vec<Observation>,
+    pub relationships: Vec<RelationshipDisplay>,
+    pub seasons_observed: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RelationshipDisplay {
+    pub related_species: Species,
+    pub relationship_type: String,
+    pub source: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DetailedJournalStats {
+    pub species_count: i64,
+    pub observation_count: i64,
+    pub kingdom_breakdown: std::collections::HashMap<String, i64>,
+    pub conservation_counts: std::collections::HashMap<String, i64>,
+}

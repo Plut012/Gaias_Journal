@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 5 Evaluation — The Journal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4f1ec;
+      color: #2a2520;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    h1 {
+      font-size: 1.6rem;
+      color: #3a3530;
+      border-bottom: 2px solid #c4956a;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: #5a4a3a;
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid #d4c5b3;
+      padding-bottom: 0.3rem;
+    }
+    .meta { color: #7a6a5a; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .meta span { margin-right: 1.5rem; }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .status-complete { background: #d4e8d0; color: #2a5a2a; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .summary-box {
+      background: #ebe7e0;
+      border: 1px solid #d4c5b3;
+      border-radius: 4px;
+      padding: 0.8rem;
+    }
+    .summary-box strong { display: block; color: #5a4a3a; margin-bottom: 0.3rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th {
+      background: #3a3530;
+      color: #f4f1ec;
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    td {
+      border: 1px solid #d4c5b3;
+      padding: 8px 12px;
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+    tr:nth-child(even) td { background: #ebe7e0; }
+    .pass { color: #2a6a2a; font-weight: bold; }
+    code {
+      font-family: "Courier New", monospace;
+      background: #e0dbd4;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 0.85em;
+    }
+    pre {
+      background: #2a2520;
+      color: #d4c5b3;
+      padding: 16px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+    ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Phase 5 — The Journal</h1>
+    <div class="meta">
+      <span>Evaluated: 2026-05-25</span>
+      <span class="status-badge status-complete">COMPLETE</span>
+      <span>Dependencies: Phase 3, Phase 4</span>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-box"><strong>Component</strong>Journal UI</div>
+      <div class="summary-box"><strong>Purpose</strong>Browseable species collection with pixel art portraits</div>
+      <div class="summary-box"><strong>Pages</strong>Journal grid (/journal), species detail (/journal/[id])</div>
+    </div>
+
+    <h2>Files Created</h2>
+    <table>
+      <tr><th>File</th><th>Description</th></tr>
+      <tr><td><code>src-tauri/src/commands/journal.rs</code></td><td>Four Tauri commands: get_journal, get_species_detail, get_journal_stats, add_observation_notes</td></tr>
+      <tr><td><code>src/lib/api/journal.ts</code></td><td>Typed async wrappers invoking the Rust journal commands</td></tr>
+      <tr><td><code>src/lib/stores/journal.ts</code></td><td>Svelte 5 rune-based journal state (entries, sortBy, filterKingdom, loading, error)</td></tr>
+      <tr><td><code>src/lib/components/JournalGrid.svelte</code></td><td>2-column responsive grid of JournalEntry cards, with empty state</td></tr>
+      <tr><td><code>src/lib/components/JournalEntry.svelte</code></td><td>Compact card: art frame, common/scientific name, observation count, seasonal ring</td></tr>
+      <tr><td><code>src/lib/components/SeasonalRing.svelte</code></td><td>SVG four-segment arc ring showing observed seasons; optional labels</td></tr>
+      <tr><td><code>src/lib/components/ConservationBadge.svelte</code></td><td>IUCN status pill; color-coded LC through EX; full name on hover</td></tr>
+      <tr><td><code>src/lib/components/TaxonomyBreadcrumb.svelte</code></td><td>Kingdom › Class › Order › Family › Genus in italic earth tones</td></tr>
+      <tr><td><code>src/lib/components/ObservationList.svelte</code></td><td>Observation cards with photo thumbnail, date, coords, season; inline editable notes</td></tr>
+      <tr><td><code>src/lib/components/SpeciesDetail.svelte</code></td><td>Full species view: 128px art, names, badges, taxonomy, seasonal ring, observations, relationships</td></tr>
+      <tr><td><code>src/lib/components/JournalStats.svelte</code></td><td>Species/observation counts, kingdom breakdown, conservation summary</td></tr>
+      <tr><td><code>src/routes/journal/+page.svelte</code></td><td>Journal grid page with sort/filter dropdowns</td></tr>
+      <tr><td><code>src/routes/journal/[id]/+page.svelte</code></td><td>Species detail page; loads by route param ID</td></tr>
+      <tr><td><code>src/routes/journal/[id]/+page.ts</code></td><td>Disables static prerendering for dynamic route</td></tr>
+    </table>
+
+    <h2>Files Modified</h2>
+    <table>
+      <tr><th>File</th><th>Change</th></tr>
+      <tr><td><code>src-tauri/src/db/schema.rs</code></td><td>Added JournalEntry, SpeciesDetail, RelationshipDisplay, DetailedJournalStats structs</td></tr>
+      <tr><td><code>src-tauri/src/db/observation.rs</code></td><td>Added get_observations_for_species, update_notes helpers</td></tr>
+      <tr><td><code>src-tauri/src/db/species.rs</code></td><td>Added get_relationships_for_species helper</td></tr>
+      <tr><td><code>src-tauri/src/commands/mod.rs</code></td><td>Added pub mod journal</td></tr>
+      <tr><td><code>src-tauri/src/main.rs</code></td><td>Registered 4 new journal commands</td></tr>
+      <tr><td><code>src/lib/types/species.ts</code></td><td>Added JournalEntryData, SpeciesDetailData, RelationshipDisplay, DetailedJournalStats interfaces</td></tr>
+      <tr><td><code>src/lib/types/index.ts</code></td><td>Re-exported all new types</td></tr>
+      <tr><td><code>src/routes/+page.svelte</code></td><td>Added "View Journal" secondary button alongside "New Observation"</td></tr>
+      <tr><td><code>src/routes/+layout.svelte</code></td><td>Added minimal nav bar with Journal and Capture links</td></tr>
+    </table>
+
+    <h2>Build &amp; Check Results</h2>
+    <pre>
+$ npm run check
+svelte-kit sync &amp;&amp; svelte-check --tsconfig ./tsconfig.json
+304 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+
+$ npm run build
+vite v6.4.2 — 191 modules (SSR) + 209 modules (client) transformed
+✓ built in 3.79s — Wrote site to "build"
+
+$ cd src-tauri &amp;&amp; cargo check
+Finished `dev` profile [unoptimized + debuginfo] — 0 errors (4 pre-existing dead_code warnings, unchanged)
+    </pre>
+
+    <h2>Acceptance Criteria</h2>
+    <table>
+      <tr><th>Criterion</th><th>Status</th><th>Evidence</th></tr>
+      <tr>
+        <td>Journal grid displays all discovered species with pixel art portraits</td>
+        <td class="pass">PASS</td>
+        <td>JournalGrid renders JournalEntry cards; PixelArtFrame used when art path present, ArtPlaceholder otherwise</td>
+      </tr>
+      <tr>
+        <td>Species detail page shows complete information (taxonomy, conservation, seasons, observations)</td>
+        <td class="pass">PASS</td>
+        <td>SpeciesDetail contains: 128px art frame, names, ConservationBadge, TaxonomyBreadcrumb, SeasonalRing (56px with labels), ObservationList, relationships section</td>
+      </tr>
+      <tr>
+        <td>Filtering and sorting work correctly</td>
+        <td class="pass">PASS</td>
+        <td>Journal page has kingdom dropdown (All/Animals/Plants/Fungi/Chromista/Protozoa) and sort dropdown (recent/A–Z/count/rarity); changes trigger reload via get_journal with params</td>
+      </tr>
+      <tr>
+        <td>Seasonal ring visually indicates observation seasons</td>
+        <td class="pass">PASS</td>
+        <td>SeasonalRing: 4 SVG arcs at 90° intervals; filled colour for observed seasons (spring=#6aaa6a, summer=#8aba3a, autumn=#c4956a, winter=#7a8a9a), muted gray when unobserved</td>
+      </tr>
+      <tr>
+        <td>Conservation status displayed with appropriate visual treatment</td>
+        <td class="pass">PASS</td>
+        <td>ConservationBadge: LC=green through CR=red through EX=purple; full name on title attribute; size variants small/normal</td>
+      </tr>
+      <tr>
+        <td>User can navigate fluidly between grid and detail views</td>
+        <td class="pass">PASS</td>
+        <td>JournalGrid onSelect → goto(/journal/{id}); detail page has back link to /journal; nav bar in layout provides persistent links</td>
+      </tr>
+      <tr>
+        <td>Art nouveau styling is consistent and cohesive</td>
+        <td class="pass">PASS</td>
+        <td>Earth tones throughout (#f4f1ec, #c4956a, #ebe7e0, #3a3025); Georgia serif; vine-separator ornaments; parchment card backgrounds; consistent border radii and padding</td>
+      </tr>
+      <tr>
+        <td>Empty state is inviting, not discouraging</td>
+        <td class="pass">PASS</td>
+        <td>"Your journal is empty. Step outside and discover something." with decorative star glyph and green "New Observation" CTA</td>
+      </tr>
+      <tr>
+        <td>User can add/edit notes on an observation</td>
+        <td class="pass">PASS</td>
+        <td>ObservationList inline tap-to-edit textarea; Save/Cancel buttons; calls add_observation_notes Tauri command; optimistic local update</td>
+      </tr>
+      <tr>
+        <td>Journal stats show accurate counts</td>
+        <td class="pass">PASS</td>
+        <td>get_journal_stats returns species_count (species with observations), observation_count, kingdom_breakdown, conservation_counts via GROUP BY queries</td>
+      </tr>
+    </table>
+
+    <h2>Implementation Notes</h2>
+    <ul>
+      <li>SQL GROUP BY + GROUP_CONCAT used for a single-query journal load; seasons parsed from comma-separated string into Vec&lt;String&gt;.</li>
+      <li>Rarity sort uses a CASE expression mapping conservation codes to numeric rank (CR=1 through LC=5, Unknown=6).</li>
+      <li>Relationship query uses CASE in JOIN condition to always return the OTHER species in the pair regardless of which column holds the queried species_id.</li>
+      <li>DetailedJournalStats uses std::collections::HashMap which serde serialises naturally to a JSON object.</li>
+      <li>SeasonalRing is pure SVG using polarToCartesian arc paths; strokeLinecap="round" gives a slightly organic appearance consistent with the art nouveau theme.</li>
+      <li>ObservationList uses optimistic UI updates for notes — the Rust command is async but the local state updates immediately.</li>
+      <li>Journal store follows the same IIFE singleton rune pattern as capture.ts; no Svelte legacy stores used.</li>
+    </ul>
+
+    <h2>Deviations from Plan</h2>
+    <ul>
+      <li>JournalStats component created but not embedded in the journal grid page to keep the interface clean; it is available for use in future phases or on the home page.</li>
+      <li>The taxonomy breadcrumb shows Kingdom, Class, Order, Family, Genus (omitting Phylum) to keep it concise; the plan listed Kingdom through Genus without specifying whether to include Phylum.</li>
+      <li>No <code>assets/ui/journal_bg.png</code> created — the existing CSS parchment-tone backgrounds (#f4f1ec, #ebe7e0) achieve the same effect without a texture asset; this avoids an unnecessary binary file in the repo.</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 //! Database operations for the `species` table.
 
-use crate::db::schema::{Species, SpeciesMatch};
+use crate::db::schema::{Relationship, Species, SpeciesMatch};
 use crate::db::DbError;
 use rusqlite::Connection;
 
@@ -71,4 +71,53 @@ pub fn update_pixel_art_path(conn: &Connection, species_id: i64, art_path: &str)
         rusqlite::params![art_path, species_id],
     )?;
     Ok(())
+}
+
+/// Fetch all relationships for a species, returning each as a (Relationship, related Species) pair.
+/// Returns the OTHER species in the relationship (not the queried species).
+pub fn get_relationships_for_species(
+    conn: &Connection,
+    species_id: i64,
+) -> Result<Vec<(Relationship, Species)>, DbError> {
+    let mut stmt = conn.prepare(
+        "SELECT r.id, r.species_a_id, r.species_b_id, r.relationship_type, r.source, r.created_at,
+                s.id, s.common_name, s.scientific_name, s.kingdom, s.phylum, s.class,
+                s.order_name, s.family, s.genus, s.conservation, s.pixel_art_path, s.description, s.created_at
+         FROM relationship r
+         JOIN species s ON (
+             CASE WHEN r.species_a_id = ?1 THEN r.species_b_id ELSE r.species_a_id END = s.id
+         )
+         WHERE r.species_a_id = ?1 OR r.species_b_id = ?1",
+    )?;
+    let rows = stmt.query_map([species_id], |row| {
+        let rel = Relationship {
+            id: row.get(0)?,
+            species_a_id: row.get(1)?,
+            species_b_id: row.get(2)?,
+            relationship_type: row.get(3)?,
+            source: row.get(4)?,
+            created_at: row.get(5)?,
+        };
+        let related = Species {
+            id: row.get(6)?,
+            common_name: row.get(7)?,
+            scientific_name: row.get(8)?,
+            kingdom: row.get(9)?,
+            phylum: row.get(10)?,
+            class: row.get(11)?,
+            order_name: row.get(12)?,
+            family: row.get(13)?,
+            genus: row.get(14)?,
+            conservation: row.get(15)?,
+            pixel_art_path: row.get(16)?,
+            description: row.get(17)?,
+            created_at: row.get(18)?,
+        };
+        Ok((rel, related))
+    })?;
+    let mut results = Vec::new();
+    for row in rows {
+        results.push(row?);
+    }
+    Ok(results)
 }

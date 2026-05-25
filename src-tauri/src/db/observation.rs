@@ -56,3 +56,42 @@ pub fn link_species(conn: &Connection, observation_id: i64, species_id: i64) -> 
     )?;
     Ok(())
 }
+
+/// Fetch all observations for a given species, most recent first.
+pub fn get_observations_for_species(conn: &Connection, species_id: i64) -> Result<Vec<Observation>, DbError> {
+    let mut stmt = conn.prepare(
+        "SELECT id, species_id, photo_path, latitude, longitude, altitude,
+                timestamp, season, notes, weather, pending_sync
+         FROM observation WHERE species_id = ?1
+         ORDER BY timestamp DESC",
+    )?;
+    let rows = stmt.query_map([species_id], |row| {
+        Ok(Observation {
+            id: row.get(0)?,
+            species_id: row.get::<_, Option<i64>>(1)?,
+            photo_path: row.get(2)?,
+            latitude: row.get(3)?,
+            longitude: row.get(4)?,
+            altitude: row.get(5)?,
+            timestamp: row.get(6)?,
+            season: row.get(7)?,
+            notes: row.get(8)?,
+            weather: row.get(9)?,
+            pending_sync: row.get::<_, bool>(10).unwrap_or(false),
+        })
+    })?;
+    let mut observations = Vec::new();
+    for row in rows {
+        observations.push(row?);
+    }
+    Ok(observations)
+}
+
+/// Update the notes field for an observation.
+pub fn update_notes(conn: &Connection, observation_id: i64, notes: &str) -> Result<(), DbError> {
+    conn.execute(
+        "UPDATE observation SET notes = ?1 WHERE id = ?2",
+        rusqlite::params![notes, observation_id],
+    )?;
+    Ok(())
+}
