@@ -3,6 +3,7 @@
 	import ConservationBadge from './ConservationBadge.svelte';
 	import ObservationList from './ObservationList.svelte';
 	import PixelArtFrame from './PixelArtFrame.svelte';
+	import RelationshipBadge from './RelationshipBadge.svelte';
 	import SeasonalRing from './SeasonalRing.svelte';
 	import TaxonomyBreadcrumb from './TaxonomyBreadcrumb.svelte';
 
@@ -77,17 +78,23 @@
 	<!-- Relationships -->
 	{#if relationships.length > 0}
 		<div class="section">
-			<div class="section-label">Ecology Connections</div>
+			<div class="section-label">
+				Ecology Connections
+				<span class="count-pill">{relationships.length}</span>
+			</div>
 			<div class="relationships-list">
 				{#each relationships as rel}
 					<div class="rel-item">
-						<span class="rel-type">{rel.relationship_type}</span>
+						<RelationshipBadge type={rel.relationship_type} />
 						<span class="rel-separator">with</span>
-						<span class="rel-species">{rel.related_species.common_name}</span>
+						<a href="/journal/{rel.related_species.id}" class="rel-species-link">
+							{rel.related_species.common_name}
+						</a>
 						<span class="rel-source">({rel.source})</span>
 					</div>
 				{/each}
 			</div>
+			<a href="/ecology" class="ecology-link">View in ecology web &#8594;</a>
 		</div>
 	{/if}
 </div>
@@ -189,22 +196,35 @@
 		flex-wrap: wrap;
 	}
 
-	.rel-type {
-		color: #5a4a3a;
-		font-style: italic;
-		text-transform: capitalize;
-	}
-
 	.rel-separator {
 		color: #9a8a7a;
 	}
 
-	.rel-species {
+	.rel-species-link {
 		font-weight: bold;
+		color: #2a2520;
+		text-decoration: none;
+	}
+
+	.rel-species-link:hover {
+		color: #c4956a;
+		text-decoration: underline;
 	}
 
 	.rel-source {
 		color: #9a8a7a;
 		font-size: 0.78rem;
+	}
+
+	.ecology-link {
+		display: inline-block;
+		margin-top: 0.5rem;
+		font-size: 0.8rem;
+		color: #3a5a3a;
+		text-decoration: none;
+	}
+
+	.ecology-link:hover {
+		text-decoration: underline;
 	}
 </style>

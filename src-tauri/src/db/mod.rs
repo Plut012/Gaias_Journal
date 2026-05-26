@@ -1,4 +1,5 @@
 pub mod observation;
+pub mod relationship;
 pub mod schema;
 pub mod species;
 

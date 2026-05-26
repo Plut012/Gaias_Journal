@@ -29,6 +29,8 @@
 		<a href="/journal" class="nav-link">Journal</a>
 		<span class="nav-sep" aria-hidden="true">·</span>
 		<a href="/capture" class="nav-link">Capture</a>
+		<span class="nav-sep" aria-hidden="true">·</span>
+		<a href="/ecology" class="nav-link">Ecology</a>
 	</nav>
 
 	<main class="app-content">

@@ -167,3 +167,25 @@ pub struct DetailedJournalStats {
     pub kingdom_breakdown: std::collections::HashMap<String, i64>,
     pub conservation_counts: std::collections::HashMap<String, i64>,
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EcologyGraphData {
+    pub nodes: Vec<EcologyNodeData>,
+    pub edges: Vec<EcologyEdgeData>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EcologyNodeData {
+    pub species: Species,
+    pub observation_count: i64,
+    pub connected_count: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EcologyEdgeData {
+    pub from_species_id: i64,
+    pub to_species_id: i64,
+    pub relationship_type: String,
+    pub source: String,
+    pub label: String,
+}

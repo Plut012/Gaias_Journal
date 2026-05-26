@@ -1,5 +1,6 @@
 pub mod art;
 pub mod capture;
+pub mod ecology;
 pub mod identify;
 pub mod journal;
 

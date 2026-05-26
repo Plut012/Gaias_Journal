@@ -1,0 +1,370 @@
+[
+  {
+    "family_a": "Apidae",
+    "genus_a": null,
+    "family_b": "Asteraceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Apidae",
+    "genus_a": null,
+    "family_b": "Rosaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Apidae",
+    "genus_a": null,
+    "family_b": "Fabaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Apidae",
+    "genus_a": null,
+    "family_b": "Lamiaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Apidae",
+    "genus_a": null,
+    "family_b": "Apiaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Apidae",
+    "genus_a": null,
+    "family_b": "Brassicaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Nymphalidae",
+    "genus_a": null,
+    "family_b": "Asteraceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Nymphalidae",
+    "genus_a": null,
+    "family_b": "Fabaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Papilionidae",
+    "genus_a": null,
+    "family_b": "Asteraceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Papilionidae",
+    "genus_a": null,
+    "family_b": "Apiaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Trochilidae",
+    "genus_a": null,
+    "family_b": "Lamiaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Trochilidae",
+    "genus_a": null,
+    "family_b": "Balsaminaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Trochilidae",
+    "genus_a": null,
+    "family_b": "Caprifoliaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Accipitridae",
+    "genus_a": null,
+    "family_b": "Muridae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Accipitridae",
+    "genus_a": null,
+    "family_b": "Sciuridae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Accipitridae",
+    "genus_a": null,
+    "family_b": "Leporidae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Strigidae",
+    "genus_a": null,
+    "family_b": "Muridae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Strigidae",
+    "genus_a": null,
+    "family_b": "Soricidae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Ranidae",
+    "genus_a": null,
+    "family_b": "Culicidae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Ranidae",
+    "genus_a": null,
+    "family_b": "Libellulidae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Araneae",
+    "genus_a": null,
+    "family_b": "Culicidae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Araneae",
+    "genus_a": null,
+    "family_b": "Aphididae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Felidae",
+    "genus_a": null,
+    "family_b": "Muridae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Canidae",
+    "genus_a": null,
+    "family_b": "Leporidae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Canidae",
+    "genus_a": null,
+    "family_b": "Muridae",
+    "genus_b": null,
+    "relationship_type": "predation",
+    "label": "preys on"
+  },
+  {
+    "family_a": "Amphiprioninae",
+    "genus_a": null,
+    "family_b": "Actiniidae",
+    "genus_b": null,
+    "relationship_type": "symbiosis",
+    "label": "symbiotic with"
+  },
+  {
+    "family_a": "Fabaceae",
+    "genus_a": null,
+    "family_b": "Rhizobiaceae",
+    "genus_b": null,
+    "relationship_type": "symbiosis",
+    "label": "symbiotic with"
+  },
+  {
+    "family_a": "Mycorrhizaceae",
+    "genus_a": null,
+    "family_b": "Fagaceae",
+    "genus_b": null,
+    "relationship_type": "symbiosis",
+    "label": "symbiotic with"
+  },
+  {
+    "family_a": "Mycorrhizaceae",
+    "genus_a": null,
+    "family_b": "Pinaceae",
+    "genus_b": null,
+    "relationship_type": "symbiosis",
+    "label": "symbiotic with"
+  },
+  {
+    "family_a": "Aphididae",
+    "genus_a": null,
+    "family_b": "Formicidae",
+    "genus_b": null,
+    "relationship_type": "symbiosis",
+    "label": "symbiotic with"
+  },
+  {
+    "family_a": "Turdidae",
+    "genus_a": null,
+    "family_b": "Rosaceae",
+    "genus_b": null,
+    "relationship_type": "food_source",
+    "label": "feeds on"
+  },
+  {
+    "family_a": "Fringillidae",
+    "genus_a": null,
+    "family_b": "Asteraceae",
+    "genus_b": null,
+    "relationship_type": "food_source",
+    "label": "feeds on"
+  },
+  {
+    "family_a": "Fringillidae",
+    "genus_a": null,
+    "family_b": "Poaceae",
+    "genus_b": null,
+    "relationship_type": "food_source",
+    "label": "feeds on"
+  },
+  {
+    "family_a": "Sciuridae",
+    "genus_a": null,
+    "family_b": "Fagaceae",
+    "genus_b": null,
+    "relationship_type": "food_source",
+    "label": "feeds on"
+  },
+  {
+    "family_a": "Sciuridae",
+    "genus_a": null,
+    "family_b": "Juglandaceae",
+    "genus_b": null,
+    "relationship_type": "food_source",
+    "label": "feeds on"
+  },
+  {
+    "family_a": "Cervidae",
+    "genus_a": null,
+    "family_b": "Rosaceae",
+    "genus_b": null,
+    "relationship_type": "food_source",
+    "label": "feeds on"
+  },
+  {
+    "family_a": "Cervidae",
+    "genus_a": null,
+    "family_b": "Poaceae",
+    "genus_b": null,
+    "relationship_type": "food_source",
+    "label": "feeds on"
+  },
+  {
+    "family_a": "Picidae",
+    "genus_a": null,
+    "family_b": "Fagaceae",
+    "genus_b": null,
+    "relationship_type": "habitat",
+    "label": "inhabits"
+  },
+  {
+    "family_a": "Picidae",
+    "genus_a": null,
+    "family_b": "Pinaceae",
+    "genus_b": null,
+    "relationship_type": "habitat",
+    "label": "inhabits"
+  },
+  {
+    "family_a": "Strigidae",
+    "genus_a": null,
+    "family_b": "Fagaceae",
+    "genus_b": null,
+    "relationship_type": "habitat",
+    "label": "inhabits"
+  },
+  {
+    "family_a": "Paridae",
+    "genus_a": null,
+    "family_b": "Fagaceae",
+    "genus_b": null,
+    "relationship_type": "habitat",
+    "label": "inhabits"
+  },
+  {
+    "family_a": "Apidae",
+    "genus_a": null,
+    "family_b": "Boraginaceae",
+    "genus_b": null,
+    "relationship_type": "pollination",
+    "label": "pollinates"
+  },
+  {
+    "family_a": "Aphididae",
+    "genus_a": null,
+    "family_b": "Rosaceae",
+    "genus_b": null,
+    "relationship_type": "parasitism",
+    "label": "parasitizes"
+  },
+  {
+    "family_a": "Aphididae",
+    "genus_a": null,
+    "family_b": "Fabaceae",
+    "genus_b": null,
+    "relationship_type": "parasitism",
+    "label": "parasitizes"
+  },
+  {
+    "family_a": "Culicidae",
+    "genus_a": null,
+    "family_b": "Hominidae",
+    "genus_b": null,
+    "relationship_type": "parasitism",
+    "label": "parasitizes"
+  },
+  {
+    "family_a": "Ixodidae",
+    "genus_a": null,
+    "family_b": "Cervidae",
+    "genus_b": null,
+    "relationship_type": "parasitism",
+    "label": "parasitizes"
+  }
+]

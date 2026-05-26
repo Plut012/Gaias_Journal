@@ -1,6 +1,6 @@
 # Phase 6: Living Ecology
 
-**Status:** Not started
+**Status:** Complete
 **Dependencies:** Phase 5 (journal UI must exist, species detail page must render)
 **Parallel with:** None — this is the capstone feature of the MVP
 

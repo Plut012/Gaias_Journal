@@ -1,8 +1,10 @@
 //! Tauri commands for the species identification flow.
 
 use crate::db::observation::{get_observation, link_species};
+use crate::db::relationship::{get_all_species_with_observations, insert_relationship, relationship_exists};
 use crate::db::schema::{IdentificationResult, Species, SpeciesMatch};
 use crate::db::species::upsert_species;
+use crate::services::ecology::{find_matching_relationships, load_common_relationships};
 use crate::services::identification::identify_from_photo;
 use crate::services::sync_queue::enqueue;
 use crate::AppState;
@@ -62,6 +64,19 @@ pub fn confirm_identification(
 
     link_species(conn, observation_id, species.id)
         .map_err(|e| format!("Failed to link species to observation: {e}"))?;
+
+    // Auto-check for known ecological relationships with existing journal species.
+    // Best-effort — don't fail the confirmation if this fails.
+    if let Ok(all_species) = get_all_species_with_observations(conn) {
+        let existing: Vec<Species> = all_species.into_iter().map(|(s, _)| s).collect();
+        let common_rels = load_common_relationships();
+        let matches = find_matching_relationships(&species, &existing, &common_rels);
+        for (a_id, b_id, rel_type, _label) in matches {
+            if let Ok(false) = relationship_exists(conn, a_id, b_id, &rel_type) {
+                let _ = insert_relationship(conn, a_id, b_id, &rel_type, "reference");
+            }
+        }
+    }
 
     Ok(species)
 }

@@ -35,6 +35,10 @@ fn main() {
             commands::journal::get_species_detail,
             commands::journal::get_journal_stats,
             commands::journal::add_observation_notes,
+            commands::ecology::get_ecology_web,
+            commands::ecology::get_species_relationships,
+            commands::ecology::lookup_relationships,
+            commands::ecology::add_observed_relationship,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Gaia's Journal");
